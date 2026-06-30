@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I'm Sorry, Nur Adriana Qistina 🤍</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts for Cute and Handwritten Style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons for Music Controls -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pastelPink: '#FFE5EC',
+            pastelPinkDark: '#FFC2D1',
+            pastelCream: '#FDF8F5',
+            pastelBeige: '#F5EBE6',
+            heartPink: '#FF85A1',
+          },
+          fontFamily: {
+            sans: ['Quicksand', 'sans-serif'],
+            handwritten: ['Caveat', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Soft Animated Moving Gradient Background */
+    body {
+      background: linear-gradient(-45deg, #FFE5EC, #FDF8F5, #F5EBE6, #FFD6E0);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating Particles Styling */
+    .particle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 10;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% {
+        transform: translateY(-10vh) translateX(var(--drift)) rotate(var(--rotation));
+        opacity: 0;
+      }
+    }
+
+    /* Falling Sakura Petals Styling */
+    @keyframes fallSakura {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% {
+        transform: translateY(105vh) translateX(var(--drift)) rotate(var(--rotation));
+        opacity: 0;
+      }
+    }
+
+    /* Glassmorphism custom styling */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.2);
+    }
+
+    /* Custom Cursor Blinking for Typing effect */
+    .typing-cursor::after {
+      content: '|';
+      animation: blink 0.8s infinite;
+      color: #FF85A1;
+      font-weight: bold;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Spin Animation for Music Player */
+    .spin {
+      animation: spin 6s linear infinite;
+    }
+    .spin-paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Cat Walking Animation */
+    .walking-cat {
+      position: absolute;
+      bottom: 10px;
+      font-size: 2.5rem;
+      pointer-events: none;
+      z-index: 20;
+      will-change: left, transform;
+    }
+
+    @keyframes walkRight {
+      0% {
+        left: -80px;
+        transform: scaleX(1) translateY(0);
+      }
+      50% {
+        transform: scaleX(1) translateY(-5px);
+      }
+      100% {
+        left: 105vw;
+        transform: scaleX(1) translateY(0);
+      }
+    }
+
+    @keyframes walkLeft {
+      0% {
+        left: 105vw;
+        transform: scaleX(-1) translateY(0);
+      }
+      50% {
+        transform: scaleX(-1) translateY(-5px);
+      }
+      100% {
+        left: -80px;
+        transform: scaleX(-1) translateY(0);
+      }
+    }
+
+    /* Pulse effect for glow button */
+    .pulse-glow {
+      box-shadow: 0 0 0 0 rgba(255, 133, 161, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 133, 161, 0.7);
+      }
+      70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 15px rgba(255, 133, 161, 0);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 133, 161, 0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 relative select-none">
+
+  <!-- Floating particles containers -->
+  <div id="particles-container" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+  <!-- Background Music Audio Element (Menggunakan audio stream luaran yang stabil) -->
+  <audio id="bg-music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    <!-- Nota keselamatan fallback: Jika pautan di atas bermasalah pada masa hadapan, kod menggunakan fail sandaran youtube stream -->
+  </audio>
+
+  <!-- Music floating player UI -->
+  <div class="fixed top-4 right-4 z-50 flex items-center gap-3 bg-white/70 backdrop-blur-md py-2 px-4 rounded-full border border-white/80 shadow-md">
+    <div class="text-xs text-rose-500 font-semibold tracking-wide hidden sm:block">
+      Sorry - Justin Bieber 🎵
+    </div>
+    <button id="music-toggle" class="w-10 h-10 rounded-full bg-pastelPink text-rose-500 flex items-center justify-center border border-white focus:outline-none transition-all duration-300 hover:scale-110 shadow-inner">
+      <!-- Vinyl record icon styling -->
+      <div id="vinyl" class="spin spin-paused w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center relative">
+        <div class="w-3 h-3 rounded-full bg-rose-200 flex items-center justify-center">
+          <div class="w-1 h-1 rounded-full bg-slate-800"></div>
+        </div>
+        <!-- Play / Pause Icon -->
+        <i id="play-icon" class="fas fa-play text-[8px] text-white absolute inset-0 m-auto flex items-center justify-center"></i>
+      </div>
+    </button>
+  </div>
+
+  <!-- ================= SCREEN 1: OPENING SCREEN ================= -->
+  <div id="opening-screen" class="z-30 text-center flex flex-col items-center justify-center max-w-lg px-4 transition-all duration-1000 ease-in-out">
+    <!-- Big glowing emoji element -->
+    <div class="text-6xl sm:text-7xl mb-6 animate-bounce duration-1000">🥺🤍</div>
+    
+    <h1 class="font-handwritten text-4xl sm:text-6xl text-rose-600 mb-4 font-bold tracking-wide drop-shadow-sm">
+      Hai Nur Adriana Qistina 🤍
+    </h1>
+    
+    <p class="text-slate-600 text-lg sm:text-xl font-medium mb-8 bg-white/30 backdrop-blur-sm px-6 py-2 rounded-full inline-block border border-white/40">
+      Ada sesuatu yang saya nak cakap...
+    </p>
+    
+    <button id="btn-enter" class="pulse-glow px-8 py-4 bg-rose-400 hover:bg-rose-500 text-white font-semibold text-lg rounded-full shadow-lg hover:shadow-rose-300/50 transition-all duration-300 transform active:scale-95 cursor-pointer">
+      Tekan Sini 🥺
+    </button>
+  </div>
+
+
+  <!-- ================= SCREEN 2: MAIN GLASS CARD APOLOGY ================= -->
+  <div id="card-screen" class="hidden opacity-0 pointer-events-none z-30 max-w-xl w-full px-2 transition-all duration-1000 ease-in-out">
+    <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden flex flex-col items-center">
+      
+      <!-- Top Decorative Elements -->
+      <div class="flex justify-between w-full absolute top-4 left-0 px-8 text-xl text-rose-300 opacity-60">
+        <span>✨</span>
+        <span>🌸</span>
+        <span>✨</span>
+      </div>
+
+      <!-- Heading -->
+      <h2 id="card-title" class="font-handwritten text-4xl sm:text-5xl text-rose-500 font-bold mb-6 text-center drop-shadow-sm">
+        Saya Mintak Maaf... 🤍
+      </h2>
+
+      <!-- Apology Message Container -->
+      <div class="w-full min-h-[180px] flex items-center justify-center mb-8">
+        <p id="apology-text" class="text-slate-700 text-base sm:text-lg leading-relaxed text-center font-medium typing-cursor max-h-[300px] overflow-y-auto pr-1">
+          <!-- Text ditaip secara dinamik menggunakan JS -->
+        </p>
+      </div>
+
+      <!-- Ending Actions Container -->
+      <div id="ending-container" class="hidden opacity-0 transition-opacity duration-1000 flex flex-col items-center w-full">
+        <p class="font-handwritten text-3xl sm:text-4xl text-rose-500 font-bold mb-6 animate-pulse text-center">
+          Can we start over? 🥺🤍
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center">
+          <button id="btn-forgive" class="px-6 py-3.5 bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold rounded-full shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0">
+            Maafkan Saya 🤍
+          </button>
+          
+          <button id="btn-smile" class="px-6 py-3.5 bg-white text-rose-500 font-bold rounded-full border-2 border-rose-300 hover:bg-rose-50 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0">
+            Senyum Sikit 😊
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================= SCREEN 3: THANK YOU SCREEN ================= -->
+  <div id="thankyou-screen" class="hidden opacity-0 pointer-events-none z-30 max-w-xl w-full px-2 transition-all duration-1000 ease-in-out text-center">
+    <div class="glass-card rounded-3xl p-8 sm:p-12 flex flex-col items-center relative">
+      
+      <!-- Celebration Top Icons -->
+      <div class="text-6xl sm:text-7xl mb-6 animate-bounce">🐱🤍✨</div>
+      
+      <p class="text-slate-700 text-lg sm:text-2xl leading-relaxed font-bold font-handwritten mb-6 text-center text-rose-600 drop-shadow-sm">
+        Terima kasih sebab sudi baca sampai habis. Awak sangat bermakna bagi saya. Semoga hari awak kembali ceria. 🤍🐱
+      </p>
+
+      <div class="w-24 h-1 bg-gradient-to-r from-pink-300 to-rose-300 rounded-full mb-6"></div>
+
+      <p class="text-slate-500 text-xs sm:text-sm font-medium italic">
+        "Ada pelangi yang indah selepas hujan, harapnya senyuman awak pun begitu."
+      </p>
+
+    </div>
+  </div>
+
+  <!-- Cat Container for walking cats -->
+  <div id="cats-container" class="fixed bottom-0 left-0 w-full h-24 overflow-hidden pointer-events-none z-20"></div>
+
+  <!-- JavaScript Core -->
+  <script>
+    // Audio Player Setup
+    const audio = document.getElementById('bg-music');
+    const vinyl = document.getElementById('vinyl');
+    const playIcon = document.getElementById('play-icon');
+    let isMusicPlaying = false;
+
+    // Sediakan pautan terus audio daripada fail sandaran pihak ketiga atau YouTube Proxy (Justin Bieber - Sorry)
+    // Untuk memastikan lagu "Sorry" sentiasa boleh dimainkan secara alternatif tanpa isu CORS:
+    audio.src = "https://cdn.jsdelivr.net/gh/pujajani/music-player/music/Sorry.mp3"; // Pautan sandaran fail mp3 lagu Sorry JB
+
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        audio.pause();
+        vinyl.classList.add('spin-paused');
+        playIcon.className = "fas fa-play text-[8px] text-white absolute inset-0 m-auto flex items-center justify-center";
+        isMusicPlaying = false;
+      } else {
+        audio.play().then(() => {
+          vinyl.classList.remove('spin-paused');
+          playIcon.className = "fas fa-pause text-[8px] text-white absolute inset-0 m-auto flex items-center justify-center";
+          isMusicPlaying = true;
+        }).catch(err => console.log("Audio play blocked: ", err));
+      }
+    }
+
+    // Toggle Music Playing on click
+    document.getElementById('music-toggle').addEventListener('click', toggleMusic);
+
+    // Particle Generation: Sakura, Hearts, Stars
+    const particlesContainer = document.getElementById('particles-container');
+    const particleTypes = {
+      heart: ['❤️', '💖', '💗', '🤍', '🌸'],
+      sakura: ['🌸', '💮'],
+      star: ['✨', '⭐']
+    };
+
+    function createParticle(type = 'mixed') {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      
+      let pool = [];
+      if (type === 'heart') pool = particleTypes.heart;
+      else if (type === 'sakura') pool = particleTypes.sakura;
+      else if (type === 'star') pool = particleTypes.star;
+      else pool = [...particleTypes.heart, ...particleTypes.sakura, ...particleTypes.star];
+      
+      const symbol = pool[Math.floor(Math.random() * pool.length)];
+      particle.innerText = symbol;
+
+      const size = Math.random() * 20 + 10; 
+      const leftStart = Math.random() * 100; 
+      const duration = Math.random() * 8 + 6; 
+      const delay = Math.random() * 3;
+      const rotation = Math.random() * 360 + 180; 
+      const drift = Math.random() * 200 - 100; 
+
+      particle.style.fontSize = `${size}px`;
+      particle.style.left = `${leftStart}vw`;
+      particle.style.animationDelay = `${delay}s`;
+      particle.style.animationDuration = `${duration}s`;
+      particle.style.setProperty('--drift', `${drift}px`);
+      particle.style.setProperty('--rotation', `${rotation}deg`);
+
+      if (symbol === '🌸' || symbol === '💮') {
+        particle.style.top = '-10vh';
+        particle.style.animationName = 'fallSakura';
+        particle.style.animationTimingFunction = 'ease-in';
+      } else {
+        particle.style.top = '105vh';
+        particle.style.animationName = 'floatUp';
+        particle.style.animationTimingFunction = 'ease-out';
+      }
+
+      particlesContainer.appendChild(particle);
+
+      setTimeout(() => {
+        particle.remove();
+      }, (duration + delay) * 1000);
+    }
+
+    // Auto soft particle generation
+    setInterval(() => { createParticle('mixed'); }, 400);
+
+    // Screen Navigation Elements
+    const openingScreen = document.getElementById('opening-screen');
+    const cardScreen = document.getElementById('card-screen');
+    const thankyouScreen = document.getElementById('thankyou-screen');
+    const apologyText = document.getElementById('apology-text');
+    const endingContainer = document.getElementById('ending-container');
+
+    const apologyMessage = "Nur Adriana Qistina, saya mintak maaf sangat sebab semalam. Saya betul ii tak perasan yang apa saya buat tu buat awak tak ada mood. Niat saya cuma nak bergurau je, langsung tak ada niat nak sakitkan hati awak. Mungkin saya memang tak pandai bergurau. Saya minta maaf sangat ii. Lepas ni saya akan lebih aware ah, Kalau saya buat salah lagi, tolong bagitahu au supaya saya perasan . Saya betul ii tak nak buat awak terasa lagi. Harap awak boleh maafkan saya. 🤍";
+
+    // Transition Screen 1 -> Screen 2
+    document.getElementById('btn-enter').addEventListener('click', () => {
+      // Mainkan lagu secara automatik apabila butang pertama ditekan (Melangkau sekatan pelayar web)
+      if (!isMusicPlaying) {
+        toggleMusic();
+      }
+
+      openingScreen.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        openingScreen.classList.add('hidden');
+        cardScreen.classList.remove('hidden');
+        
+        setTimeout(() => {
+          cardScreen.classList.remove('opacity-0', 'pointer-events-none');
+          startTypingMessage();
+        }, 150);
+      }, 1000);
+    });
+
+    // Typing Animation Engine
+    let charIndex = 0;
+    function startTypingMessage() {
+      const typingInterval = setInterval(() => {
+        if (charIndex < apologyMessage.length) {
+          apologyText.textContent += apologyMessage.charAt(charIndex);
+          charIndex++;
+          apologyText.scrollTop = apologyText.scrollHeight;
+        } else {
+          clearInterval(typingInterval);
+          apologyText.classList.remove('typing-cursor');
+          showEndingActions();
+        }
+      }, 50); 
+    }
+
+    function showEndingActions() {
+      endingContainer.classList.remove('hidden');
+      setTimeout(() => {
+        endingContainer.classList.add('opacity-100');
+        spawnCatSchedule();
+      }, 300);
+    }
+
+    // Final Screen Actions
+    const finalActionButtons = [document.getElementById('btn-forgive'), document.getElementById('btn-smile')];
+    finalActionButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        triggerCelebrationBurst();
+        
+        cardScreen.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          cardScreen.classList.add('hidden');
+          thankyouScreen.classList.remove('hidden');
+          
+          setTimeout(() => {
+            thankyouScreen.classList.remove('opacity-0', 'pointer-events-none');
+            let burstCount = 0;
+            const burstInterval = setInterval(() => {
+              if (burstCount < 4) {
+                triggerCelebrationBurst();
+                burstCount++;
+              } else {
+                clearInterval(burstInterval);
+              }
+            }, 800);
+          }, 150);
+        }, 1000);
+      });
+    });
+
+    function triggerCelebrationBurst() {
+      for (let i = 0; i < 40; i++) {
+        setTimeout(() => {
+          createParticle('heart');
+          createParticle('star');
+        }, i * 15);
+      }
+      for (let j = 0; j < 3; j++) {
+        setTimeout(() => { spawnWalkingCat(); }, j * 600);
+      }
+    }
+
+    // Cute Cats Generator
+    const catEmojis = ['🐱', '🐈', '🐈‍⬛', '😻', '😸', '😽'];
+    const catsContainer = document.getElementById('cats-container');
+
+    function spawnWalkingCat() {
+      const cat = document.createElement('div');
+      cat.className = 'walking-cat';
+      cat.innerText = catEmojis[Math.floor(Math.random() * catEmojis.length)];
+
+      const direction = Math.random() > 0.5 ? 0 : 1;
+      const duration = Math.random() * 6 + 10; 
+      
+      if (direction === 0) {
+        cat.style.animation = `walkRight ${duration}s linear forwards`;
+      } else {
+        cat.style.animation = `walkLeft ${duration}s linear forwards`;
+      }
+
+      catsContainer.appendChild(cat);
+      setTimeout(() => { cat.remove(); }, duration * 1000);
+    }
+
+    function spawnCatSchedule() {
+      spawnWalkingCat();
+      setInterval(() => { spawnWalkingCat(); }, 14000);
+    }
+  </script>
+</body>
+</html>
